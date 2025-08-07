@@ -1,3 +1,80 @@
+/**
+ * Type definitions for Exa MCP Server
+ */
+
+/**
+ * Custom error class for Exa API errors
+ */
+export class ExaError extends Error {
+    public code?: string;
+    public statusCode?: number;
+
+    constructor(message: string, code?: string, statusCode?: number) {
+        super(message);
+        this.name = 'ExaError';
+        this.code = code;
+        this.statusCode = statusCode;
+    }
+}
+
+/**
+ * Search result from Exa API
+ */
+export interface ExaSearchResult {
+    id?: string;
+    title: string;
+    url: string;
+    snippet?: string;
+    publishedDate?: string;
+    author?: string;
+    score?: number;
+    text?: string;
+    highlights?: string[];
+    summary?: string;
+    image?: string;
+    favicon?: string;
+}
+
+/**
+ * Company research results
+ */
+export interface CompanyResearchResults {
+    overview?: ExaSearchResult[];
+    news?: ExaSearchResult[];
+    competitors?: ExaSearchResult[];
+    reviews?: ExaSearchResult[];
+}
+
+/**
+ * LinkedIn search results
+ */
+export interface LinkedInSearchResults {
+    people?: ExaSearchResult[];
+    companies?: ExaSearchResult[];
+}
+
+/**
+ * Deep research task
+ */
+export interface DeepResearchTask {
+    task_id: string;
+    status: string;
+    started_at?: string;
+    completed_at?: string;
+    results?: any;
+    error?: string;
+}
+
+/**
+ * Configuration for the server
+ */
+export interface ServerConfig {
+    apiKey: string;
+    port: number;
+    enabledTools?: string[];
+    debug?: boolean;
+}
+
 // Exa API Types
 export interface ExaSearchRequest {
   query: string;
@@ -22,18 +99,6 @@ export interface ExaCrawlRequest {
   ids: string[];
   text: boolean;
   livecrawl?: 'always' | 'fallback' | 'preferred';
-}
-
-export interface ExaSearchResult {
-  id: string;
-  title: string;
-  url: string;
-  publishedDate: string;
-  author: string;
-  text: string;
-  image?: string;
-  favicon?: string;
-  score?: number;
 }
 
 export interface ExaSearchResponse {

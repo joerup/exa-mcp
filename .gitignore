@@ -1,5 +1,43 @@
+# Dependencies
 node_modules/
+bun.lockb
+package-lock.json
+
+# Build output
+dist/
 build/
+*.js.map
+*.d.ts.map
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Logs
 *.log
-.env*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Test files
+test-*.mjs
+test-*.js
+quick-test.*
+TEST_DEMOS.md
+
+# Smithery
 .smithery/
+smithery*.json
+smithery.yaml
+
+# Temporary files
+*.tmp
+temp/
