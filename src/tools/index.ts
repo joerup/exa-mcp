@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { Tool } from '@modelcontextprotocol/sdk/types.js';
 import { ExaClient } from '../client.js';
 import {
     formatSearchResults,
@@ -75,37 +76,121 @@ const deepResearchCheckSchema = z.object({
 /**
  * Get tool definitions based on enabled tools
  */
-export function getToolDefinitions(enabledTools: string[]) {
-    const allTools = [
+export function getToolDefinitions(enabledTools: string[]): Tool[] {
+    const allTools: Tool[] = [
         {
             name: 'web_search_exa',
             description: 'Search the web using Exa AI for up-to-date information',
-            inputSchema: webSearchSchema
+            inputSchema: {
+                type: "object",
+                properties: {
+                    query: {
+                        type: "string",
+                        description: "Search query for finding information on the web"
+                    },
+                    num_results: {
+                        type: "number",
+                        description: "Number of results to return (default: 10, max: 100)",
+                        default: 10
+                    },
+                    include_domains: {
+                        type: "array",
+                        items: { type: "string" },
+                        description: "Only include results from these domains"
+                    },
+                    exclude_domains: {
+                        type: "array", 
+                        items: { type: "string" },
+                        description: "Exclude results from these domains"
+                    },
+                    start_crawl_date: {
+                        type: "string",
+                        description: "Start date for crawled content (YYYY-MM-DD)"
+                    },
+                    end_crawl_date: {
+                        type: "string",
+                        description: "End date for crawled content (YYYY-MM-DD)"
+                    },
+                    start_published_date: {
+                        type: "string",
+                        description: "Start date for published content (YYYY-MM-DD)"
+                    },
+                    end_published_date: {
+                        type: "string",
+                        description: "End date for published content (YYYY-MM-DD)"
+                    },
+                    use_autoprompt: {
+                        type: "boolean",
+                        description: "Let Exa AI optimize the search query",
+                        default: true
+                    },
+                    type: {
+                        type: "string",
+                        enum: ["keyword", "neural", "magic"],
+                        description: "Search type: 'keyword' for exact match, 'neural' for semantic search, 'magic' for best results",
+                        default: "neural"
+                    },
+                    category: {
+                        type: "string",
+                        description: "Filter by content category (news, blog, research, etc.)"
+                    },
+                    include_text: {
+                        type: "boolean",
+                        description: "Include extracted text content from pages",
+                        default: false
+                    },
+                    include_highlights: {
+                        type: "boolean",
+                        description: "Include highlighted snippets from pages",
+                        default: false
+                    },
+                    include_summary: {
+                        type: "boolean",
+                        description: "Include AI-generated summaries of pages",
+                        default: false
+                    }
+                },
+                required: ["query"]
+            }
         },
         {
             name: 'company_research_exa',
             description: 'Research companies and organizations comprehensively',
-            inputSchema: companyResearchSchema
-        },
-        {
-            name: 'crawling_exa',
-            description: 'Extract and analyze content from specific URLs',
-            inputSchema: crawlingSchema
-        },
-        {
-            name: 'linkedin_search_exa',
-            description: 'Search LinkedIn profiles and company pages',
-            inputSchema: linkedInSearchSchema
-        },
-        {
-            name: 'deep_researcher_start',
-            description: 'Start a comprehensive AI-powered research task on any topic',
-            inputSchema: deepResearchStartSchema
-        },
-        {
-            name: 'deep_researcher_check',
-            description: 'Check the status and retrieve results of a deep research task',
-            inputSchema: deepResearchCheckSchema
+            inputSchema: {
+                type: "object",
+                properties: {
+                    company_name: {
+                        type: "string",
+                        description: "Name of the company to research"
+                    },
+                    include_news: {
+                        type: "boolean",
+                        description: "Include recent news and announcements",
+                        default: true
+                    },
+                    include_overview: {
+                        type: "boolean",
+                        description: "Include company overview and description",
+                        default: true
+                    },
+                    include_competitors: {
+                        type: "boolean",
+                        description: "Include information about competitors",
+                        default: false
+                    },
+                    include_reviews: {
+                        type: "boolean",
+                        description: "Include customer reviews and feedback",
+                        default: false
+                    },
+                    max_results_per_category: {
+                        type: "number",
+                        description: "Maximum results per category (default: 5)",
+                        default: 5
+                    }
+                },
+                required: ["company_name"]
+            }
         }
     ];
 
